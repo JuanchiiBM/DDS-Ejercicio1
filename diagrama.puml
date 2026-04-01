@@ -1,0 +1,47 @@
+@startuml SmartLife
+
+    interface Plan {
+        + calcularMonto(cantDispositivos: int): double
+    }
+
+    class PlanHogar {
+        - tarifaBase: double
+        + calcularMonto(int): double
+    }
+
+    class PlanComercial {
+        - tarifaBase: double
+        - adicionalPorDispositivo: double
+        + calcularMonto(int): double
+    }
+
+    class PlanCorporativo {
+        - tarifaPersonalizada: double
+        - descuento: double
+        + calcularMonto(int): double
+    }
+
+    class Cliente {
+        - cantDispositivos: int
+        - plan: Plan
+        + verCuotaDelMes(Plan, int): double
+    }
+
+    class CalcularMontoDTO {
+        - cantDispositivos: int
+        - plan: Plan
+    }
+
+    class FacturaMensual {
+        + calcularMonto(CalcularMontoDTO): double
+    }
+
+    PlanHogar ..|> Plan
+    PlanComercial ..|> Plan
+    PlanCorporativo ..|> Plan
+
+    Cliente --> "1" Plan
+    Cliente ..> CalcularMontoDTO
+    FacturaMensual --> "1" CalcularMontoDTO
+
+@enduml
